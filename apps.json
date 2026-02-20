@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://github.com/frappe/erpnext",
+    "branch": "v15.91.3"
+  },
+  {
+    "url": "https://github.com/buildswithpaul/Frappe_Assistant_Core",
+    "branch": "main"
+  }
+]

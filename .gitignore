@@ -28,3 +28,7 @@ venv
 
 # NodeJS
 node_modules
+
+# Docker bind mount data directories (excluded from git)
+data/
+backups/
