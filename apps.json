@@ -5,6 +5,10 @@
   },
   {
     "url": "https://github.com/buildswithpaul/Frappe_Assistant_Core",
-    "branch": "main"
+    "branch": "v2.5.1"
+  },
+  {
+    "url": "https://github.com/hirocomco/hirocom_outreach",
+    "branch": "v1.0.1"
   }
 ]

@@ -2,7 +2,7 @@ version: "3"
 
 services:
   backend:
-    image: custom-erpnext-fac:v15.91.3
+    image: custom-erpnext-fac:v15.91.3-fac2.5.1-ho1.0.1
     networks:
       - frappe_network
     restart: unless-stopped
@@ -16,7 +16,7 @@ services:
       MARIADB_ROOT_PASSWORD: admin
 
   configurator:
-    image: custom-erpnext-fac:v15.91.3
+    image: custom-erpnext-fac:v15.91.3-fac2.5.1-ho1.0.1
     networks:
       - frappe_network
     restart: "no"
@@ -43,7 +43,7 @@ services:
       - ./data/logs:/home/frappe/frappe-bench/logs
 
   create-site:
-    image: custom-erpnext-fac:v15.91.3
+    image: custom-erpnext-fac:v15.91.3-fac2.5.1-ho1.0.1
     networks:
       - frappe_network
     restart: "no"
@@ -87,6 +87,7 @@ services:
       - --collation-server=utf8mb4_unicode_ci
       - --skip-character-set-client-handshake
       - --skip-innodb-read-only-compressed # Temporary fix for MariaDB 10.6
+      - --innodb-buffer-pool-size=1G # tabLead (~210MB data+index) must fit in memory; set live via SET GLOBAL on 2026-11-10
     environment:
       MYSQL_ROOT_PASSWORD: admin
       MARIADB_ROOT_PASSWORD: admin
@@ -94,7 +95,7 @@ services:
       - ./data/db-data:/var/lib/mysql
 
   frontend:
-    image: custom-erpnext-fac:v15.91.3
+    image: custom-erpnext-fac:v15.91.3-fac2.5.1-ho1.0.1
     networks:
       - frappe_network
     depends_on:
@@ -118,7 +119,7 @@ services:
       - "8080:8080"
 
   queue-long:
-    image: custom-erpnext-fac:v15.91.3
+    image: custom-erpnext-fac:v15.91.3-fac2.5.1-ho1.0.1
     networks:
       - frappe_network
     restart: unless-stopped
@@ -135,7 +136,7 @@ services:
       FRAPPE_REDIS_QUEUE: redis://redis-queue:6379
 
   queue-short:
-    image: custom-erpnext-fac:v15.91.3
+    image: custom-erpnext-fac:v15.91.3-fac2.5.1-ho1.0.1
     networks:
       - frappe_network
     restart: unless-stopped
@@ -166,7 +167,7 @@ services:
     restart: unless-stopped
 
   scheduler:
-    image: custom-erpnext-fac:v15.91.3
+    image: custom-erpnext-fac:v15.91.3-fac2.5.1-ho1.0.1
     networks:
       - frappe_network
     restart: unless-stopped
@@ -178,7 +179,7 @@ services:
       - ./data/logs:/home/frappe/frappe-bench/logs
 
   websocket:
-    image: custom-erpnext-fac:v15.91.3
+    image: custom-erpnext-fac:v15.91.3-fac2.5.1-ho1.0.1
     networks:
       - frappe_network
     restart: unless-stopped
