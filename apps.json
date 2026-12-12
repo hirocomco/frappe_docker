@@ -10,5 +10,9 @@
   {
     "url": "https://github.com/hirocomco/hirocom_outreach",
     "branch": "v1.0.1"
+  },
+  {
+    "url": "https://github.com/hirocomco/dob_crm",
+    "branch": "v0.1.0"
   }
 ]
