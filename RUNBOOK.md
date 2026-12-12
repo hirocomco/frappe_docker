@@ -125,7 +125,7 @@ Then run the health checks below. Rollback: restore the old tag in
 migration changed anything the old version cannot read.
 
 **2026-12-12 — dob_crm v0.1.0 added (DigitalOnlyBanks requests, workspace "Digital Only Banks")**
-- **Image:** `custom-erpnext-fac:v15.91.3-fac2.5.1-ho1.0.1-dob0.1.0` (current). Rollback image: `custom-erpnext-fac:v15.91.3-fac2.5.1-ho1.0.1`. Backup before: `20261212_132505`.
+- **Image:** `custom-erpnext-fac:v15.91.3-fac2.5.1-ho1.0.1-dob0.1.1` (current, same day, backup `20261212_135824`; deployed with `sync_for` + `dob_crm.setup.ensure_seeds` + `clear-cache` since migrate is broken). Previous: `...-dob0.1.0`. Rollback image: `custom-erpnext-fac:v15.91.3-fac2.5.1-ho1.0.1`. Backup before: `20261212_132505`.
 - **Build:** same token-free private-repo method as hirocom_outreach. The git daemon exports both `hirocom_outreach` and `dob_crm`, and the throw-away apps.json points both at `git://172.17.0.1/<repo>`.
 - **First install:** `bench --site frontend install-app dob_crm` took about 15 s. It creates 10 DocTypes plus seeds (stages, features, regions, email templates, notification, Module Profile "DOB Only"). Later releases: while `migrate` is broken, run `bench --site frontend execute frappe.model.sync.sync_for --args "['dob_crm']"` then `... execute dob_crm.setup.ensure_seeds`.
 
